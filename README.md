@@ -37,15 +37,12 @@ Python script to run the **Qwen4-35B-A3B Abliterated** model (`huihui-ai/Huihui-
 In Google Colab (notebook or Colab CLI):
 
 ```bash
-export TAILSCALE_AUTH_KEY="tskey-auth-..."
-export SSH_USER="my-user"
-export SSH_PASSWORD="my-strong-password"
-
-python3 run_qwen4_tailscale.py
+colab new -s qwen4 --gpu L4
+colab drivemount -s qwen4
+colab exec -s qwen4 --timeout 0 --env TAILSCALE_AUTH_KEY="tskey-auth-key" -f "h:\My Driver\Colab Notebooks\run_qwen4_tailscale.py"
 ```
 
 Once initialized, the script prints:
-- The Tailscale API URL (`https://<magicdns>/v1` or `http://<tailscale-ip>:8000/v1`);
 - `ssh` commands for remote access over Tailscale;
 - The `opencode.json` configuration block using `@ai-sdk/openai-compatible`.
 
