@@ -1,55 +1,55 @@
 # AI Colab Qwen4 Tailscale
 
-Script Python para executar o modelo **Qwen4-35B-A3B Abliterated** (`huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF`) em uma GPU **NVIDIA L4** no Google Colab usando `llama.cpp` (`llama-server`), com cache no Google Drive, exposição segura via **Tailscale** e acesso **OpenSSH** configurado automaticamente.
+Python script to run the **Qwen4-35B-A3B Abliterated** model (`huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF`) on an **NVIDIA L4** GPU in Google Colab via `llama.cpp` (`llama-server`), with Google Drive caching, secure **Tailscale** exposure, and automated **OpenSSH** setup.
 
-## O que o script faz
+## What the script does
 
-1. **Verificação de GPU e Google Drive**: valida a GPU disponível via `nvidia-smi` e garante que `/content/drive/MyDrive` esteja montado.
-2. **Download e cache no Google Drive**: verifica se os arquivos GGUF já existem em `MODEL_DIR`; caso contrário, baixa do Hugging Face com `hf_transfer` habilitado.
-3. **Compilação do `llama.cpp`**: clona e compila o `llama-server` com suporte CUDA para arquitetura L4 (`sm_89`).
-4. **Execução do `llama-server`**: inicia o servidor OpenAI-compatible localmente em `127.0.0.1:8000` com Flash Attention (`-fa on`), KV cache quantizado (`q8_0`) e suporte a Jinja (`--jinja`).
-5. **Rede Tailscale**: instala (se necessário) e inicia `tailscaled` em modo `userspace-networking`, autentica o nó e expõe a API via `tailscale serve`.
-6. **OpenSSH Server**: instala e configura `openssh-server` com usuário dedicado e `sudo` sem senha (`NOPASSWD`), pronto para conexão via IP Tailscale ou MagicDNS.
-7. **Configuração para OpenCode**: imprime no terminal o JSON pronto para uso no `opencode.json`.
+1. **GPU and Google Drive check**: verifies the available GPU via `nvidia-smi` and ensures `/content/drive/MyDrive` is mounted.
+2. **Download and Google Drive cache**: checks if the GGUF files already exist in `MODEL_DIR`; otherwise downloads them from Hugging Face with `hf_transfer` enabled.
+3. **`llama.cpp` build**: clones and compiles `llama-server` with CUDA support for the L4 architecture (`sm_89`).
+4. **`llama-server` startup**: starts the OpenAI-compatible server locally on `127.0.0.1:8000` with Flash Attention (`-fa on`), quantized KV cache (`q8_0`), and Jinja support (`--jinja`).
+5. **Tailscale networking**: installs (if needed) and starts `tailscaled` in `userspace-networking` mode, authenticates the node, and exposes the API via `tailscale serve`.
+6. **OpenSSH Server**: installs and configures `openssh-server` with a dedicated user and passwordless `sudo` (`NOPASSWD`), ready for connection via Tailscale IP or MagicDNS.
+7. **OpenCode configuration**: prints a ready-to-use JSON block for `opencode.json`.
 
-## Pré-requisitos
+## Prerequisites
 
-- Google Colab com runtime **GPU L4** (ou compatível).
-- Google Drive montado em `/content/drive` (no Colab CLI, execute antes: `colab drivemount -s qwen4`).
-- Conta no [Tailscale](https://tailscale.com/) (opcionalmente uma `TAILSCALE_AUTH_KEY` para login automático sem interação).
+- Google Colab with an **L4 GPU** runtime (or compatible).
+- Google Drive mounted at `/content/drive` (in Colab CLI, run beforehand: `colab drivemount -s qwen4`).
+- A [Tailscale](https://tailscale.com/) account (optionally a `TAILSCALE_AUTH_KEY` for non-interactive authentication).
 
-## Variáveis de ambiente
+## Environment variables
 
-| Variável | Padrão | Descrição |
+| Variable | Default | Description |
 | --- | --- | --- |
-| `QWEN4_QUANT` | `UD-IQ4_XS` | Quantização GGUF a baixar/executar (ex.: `UD-IQ3_XXS` para contexto `32k+`). |
-| `QWEN4_CTX` | `16384` | Tamanho da janela de contexto (`-c`). |
-| `QWEN4_N_CPU_MOE` | `0` | Camadas MoE enviadas à CPU (`-ncmoe`). Tente `4` ou `8` em caso de OOM. |
-| `MODEL_DIR` | `/content/drive/MyDrive/LLM_Models/qwen4-35b-a3b-abliterated/<QUANT>` | Diretório no Drive para armazenar o modelo. |
-| `TAILSCALE_HOSTNAME` | `colab-qwen4` | Hostname do nó na sua tailnet. |
-| `TAILSCALE_AUTH_KEY` | `""` | Chave de autenticação Tailscale (se vazia, exibe o link de login no output). |
-| `SSH_USER` | `your-user` | Usuário criado para acesso SSH. |
-| `SSH_PASSWORD` | `your-password` | Senha do usuário SSH. |
-| `SSH_PORT` | `22` | Porta do servidor OpenSSH. |
+| `QWEN4_QUANT` | `UD-IQ4_XS` | GGUF quantization to download/run (e.g. `UD-IQ3_XXS` for `32k+` context). |
+| `QWEN4_CTX` | `16384` | Context window size (`-c`). |
+| `QWEN4_N_CPU_MOE` | `0` | MoE layers offloaded to CPU (`-ncmoe`). Try `4` or `8` if OOM occurs. |
+| `MODEL_DIR` | `/content/drive/MyDrive/LLM_Models/qwen4-35b-a3b-abliterated/<QUANT>` | Google Drive directory used to store the model. |
+| `TAILSCALE_HOSTNAME` | `colab-qwen4` | Node hostname in your tailnet. |
+| `TAILSCALE_AUTH_KEY` | `""` | Tailscale auth key (if empty, prints the interactive login URL). |
+| `SSH_USER` | `your-user` | Username created for SSH access. |
+| `SSH_PASSWORD` | `your-password` | Password for the SSH user. |
+| `SSH_PORT` | `22` | OpenSSH server port. |
 
-## Como usar
+## Usage
 
-No Google Colab (notebook ou Colab CLI):
+In Google Colab (notebook or Colab CLI):
 
 ```bash
 export TAILSCALE_AUTH_KEY="tskey-auth-..."
-export SSH_USER="meu-usuario"
-export SSH_PASSWORD="minha-senha-segura"
+export SSH_USER="my-user"
+export SSH_PASSWORD="my-strong-password"
 
 python3 run_qwen4_tailscale.py
 ```
 
-Ao finalizar a inicialização, o script exibirá:
-- A URL da API via Tailscale (`https://<magicdns>/v1` ou `http://<ip-tailscale>:8000/v1`);
-- Os comandos `ssh` para acesso remoto pela rede Tailscale;
-- O bloco JSON de configuração para o `opencode.json` usando `@ai-sdk/openai-compatible`.
+Once initialized, the script prints:
+- The Tailscale API URL (`https://<magicdns>/v1` or `http://<tailscale-ip>:8000/v1`);
+- `ssh` commands for remote access over Tailscale;
+- The `opencode.json` configuration block using `@ai-sdk/openai-compatible`.
 
-## Logs no Colab
+## Colab logs
 
 - `llama-server`: `/tmp/llama_server.log`
 - `tailscaled`: `/tmp/tailscaled.log`
