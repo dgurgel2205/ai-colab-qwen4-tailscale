@@ -1,5 +1,15 @@
 # AI Colab Qwen4 Tailscale
 
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Google Colab" />
+  <img src="https://img.shields.io/badge/NVIDIA_L4-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="NVIDIA L4" />
+  <img src="https://img.shields.io/badge/llama.cpp-000000?style=for-the-badge&logo=cplusplus&logoColor=white" alt="llama.cpp" />
+  <img src="https://img.shields.io/badge/Tailscale-242424?style=for-the-badge&logo=tailscale&logoColor=white" alt="Tailscale" />
+  <img src="https://img.shields.io/badge/OpenSSH-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="OpenSSH" />
+  <img src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face" />
+</p>
+
 Python script to run the **Qwen4-35B-A3B Abliterated** model (`huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF`) on an **NVIDIA L4** GPU in Google Colab via `llama.cpp` (`llama-server`), with Google Drive caching, secure **Tailscale** exposure, and automated **OpenSSH** setup.
 
 ## What the script does
